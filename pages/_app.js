@@ -92,7 +92,10 @@ export default function App({ Component, pageProps }) {
       {!isTelegramMiniApp && <AnimatedCursor />}
       {!isTelegramMiniApp && <HeimdallAnalytics analyticsAllowed={analyticsAllowed} />}
       {!isTelegramMiniApp && <GlobalHomeEmblem />}
-      <Component {...pageProps} />
+      <a className="skip-to-content" href="#main-content">Перейти к содержанию</a>
+      <div id="main-content" tabIndex={-1}>
+        <Component {...pageProps} />
+      </div>
       {!isTelegramMiniApp && <CookieConsentBanner />}
     </>
   )

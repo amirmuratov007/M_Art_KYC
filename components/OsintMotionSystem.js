@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-const NODE_COUNT_DESKTOP = 46
-const NODE_COUNT_MOBILE = 20
+const NODE_COUNT_DESKTOP = 34
+const NODE_COUNT_MOBILE = 14
 
 export default function OsintMotionSystem() {
   const canvasRef = useRef(null)
@@ -15,6 +15,7 @@ export default function OsintMotionSystem() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches
     let frame = 0
+    let running = false
     let width = 0
     let height = 0
     let ratio = 1
@@ -46,6 +47,7 @@ export default function OsintMotionSystem() {
     }
 
     const draw = () => {
+      running = true
       context.clearRect(0, 0, width, height)
 
       nodes.forEach((node, index) => {
@@ -82,7 +84,8 @@ export default function OsintMotionSystem() {
         }
       })
 
-      if (!reduceMotion) frame = window.requestAnimationFrame(draw)
+      if (!reduceMotion && document.visibilityState === 'visible') frame = window.requestAnimationFrame(draw)
+      else running = false
     }
 
     const onPointerMove = (event) => {
@@ -92,10 +95,19 @@ export default function OsintMotionSystem() {
       document.documentElement.style.setProperty('--osint-pointer-y', `${event.clientY}px`)
     }
 
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && !running) draw()
+      if (document.visibilityState !== 'visible') {
+        window.cancelAnimationFrame(frame)
+        running = false
+      }
+    }
+
     resize()
     draw()
     window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     const sections = Array.from(document.querySelectorAll('main > section'))
     sections.forEach((section, index) => {
@@ -118,6 +130,7 @@ export default function OsintMotionSystem() {
       window.cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointerMove)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       observer.disconnect()
     }
   }, [])
