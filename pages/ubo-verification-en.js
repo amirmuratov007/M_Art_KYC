@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
@@ -36,8 +37,8 @@ export default function Page() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-5 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               <Globe2 className="h-4 w-4" />
               International Intelligence
@@ -68,7 +69,7 @@ export default function Page() {
                 View sample reports
               </a>
             </div>
-          </div>
+          </Chapter>
 
           <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl">
             <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#07101f]/90 p-7">

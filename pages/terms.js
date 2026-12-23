@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallLogo from '@/components/HeimdallLogo'
@@ -57,9 +58,11 @@ export default function Terms() {
           </div>
 
           <div className="rounded-[36px] border border-white/10 bg-white/[0.045] p-8 backdrop-blur-xl md:p-12">
-            <div className="text-sm uppercase tracking-[0.25em] text-sky-300/80">{t.updated}</div>
-            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">{t.title}</h1>
-            <p className="mt-6 text-lg leading-8 text-white/68">{t.intro}</p>
+            <Chapter>
+              <div className="text-sm uppercase tracking-[0.25em] text-sky-300/80">{t.updated}</div>
+              <h1 className="mt-5 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">{t.title}</h1>
+              <p className="mt-6 text-lg leading-8 text-white/68">{t.intro}</p>
+            </Chapter>
 
             <div className="mt-10 space-y-7">
               {t.sections.map(([title, text]) => (

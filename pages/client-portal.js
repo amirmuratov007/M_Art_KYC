@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import HeimdallPageShell from '@/components/HeimdallPageShell'
 import { FileSearch, MessageSquare, ShieldCheck } from 'lucide-react'
 
@@ -6,8 +7,8 @@ const rows = [["Проверка контрагента", "72", "Расшире�
 export default function ClientPortalPage() {
   return (
     <HeimdallPageShell title="Клиентский портал HEIMDALL" description="Демонстрация будущего клиентского портала HEIMDALL для проверки статусов, отчётов и рисков." switchHref="/client-portal-en" switchLabel="EN">
-      <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-        <div className="max-w-5xl"><div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">Client Portal Concept</div><h1 className="mt-10 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">Будущий портал для статусов, отчётов и проверок</h1><p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">Концепт клиентского кабинета: заявки, этапы проверки, отчёты, risk score, коммуникация и архив кейсов.</p></div>
+      <section className="chapter-frame">
+        <Chapter><div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">Client Portal Concept</div><h1 className="mt-10 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">Будущий портал для статусов, отчётов и проверок</h1><p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">Концепт клиентского кабинета: заявки, этапы проверки, отчёты, risk score, коммуникация и архив кейсов.</p></Chapter>
       </section>
 
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-32">

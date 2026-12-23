@@ -1,6 +1,8 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
-import HeimdallLogo from '@/components/HeimdallLogo'
+import HeimdallNav from '@/components/HeimdallNav'
+import HeimdallFooter from '@/components/HeimdallFooter'
 import SupportRequestForm from '@/components/SupportRequestForm'
 import { ArrowRight, LockKeyhole, CheckCircle2 } from 'lucide-react'
 
@@ -19,23 +21,15 @@ export default function BusinessSupportPage() {
         <link rel="canonical" href="https://www.heimdall-group.ru/business-support-en" />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="editorial-inner min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.24),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(14,165,233,0.14),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
         </div>
 
-        <header className="relative z-10 border-b border-white/10 bg-[#050816]/75 backdrop-blur-2xl">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-            <HeimdallLogo />
-            <div className="flex items-center gap-3">
-              <Link href="/business-support" className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm">RU</Link>
-              <a href="#support-request" className="rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold">Request support</a>
-            </div>
-          </div>
-        </header>
+        <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
               <LockKeyhole className="h-4 w-4" />
               Business Support
@@ -46,21 +40,19 @@ export default function BusinessSupportPage() {
               <a href="#support-request" className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold text-white shadow-[0_0_45px_rgba(56,189,248,0.28)]">Request support <ArrowRight className="h-4 w-4" /></a>
               <Link href="/sample-reports-en" className="inline-flex items-center justify-center gap-3 rounded-2xl border border-white/10 bg-white/10 px-7 py-4 font-semibold text-white">View reports</Link>
             </div>
-          </div>
-          <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl">
-            <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#07101f]/90 p-7">
-              <div className="text-sm uppercase tracking-[0.25em] text-[#F7D784]/80">Client receives</div>
-              <div className="mt-8 grid gap-4">
+          </Chapter>
+          <div className="support-cycle" aria-label="Support scope">
+              <div className="text-sm text-[#F7D784]">Support cycle</div>
+              <div className="mt-5 grid">
                 {[
                   ['Reviews', 'counterparties, candidates, beneficial owners'],
                   ['Monitoring', 'litigation, sanctions, reputation'],
                   ['Reports', 'conclusions and recommendations'],
                   ['Application', 'access for retained support clients']
-                ].map(([label, value]) => (
-                  <div key={label} className="rounded-2xl border border-white/10 bg-black/25 px-5 py-4"><div className="text-sm text-white/45">{label}</div><div className="mt-1 font-semibold text-[#F7D784]">{value}</div></div>
+                ].map(([label, value], index) => (
+                  <details key={label} className="support-cycle-item" open={index === 0 ? true : undefined}><summary><span>0{index + 1}</span><strong>{label}</strong><i aria-hidden="true">+</i></summary><p>{value}</p></details>
                 ))}
               </div>
-            </div>
           </div>
         </section>
 
@@ -78,6 +70,7 @@ export default function BusinessSupportPage() {
         </section>
 
         <section id="support-request" className="relative z-10 mx-auto max-w-4xl px-5 pb-32"><SupportRequestForm language="en" /></section>
+        <HeimdallFooter language="en" />
       </main>
     </>
   )

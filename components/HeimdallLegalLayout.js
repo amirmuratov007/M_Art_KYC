@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -34,24 +35,26 @@ export default function HeimdallLegalLayout({
         <link rel="canonical" href={canonical} />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.22),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(214,168,79,0.12),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
         </div>
 
         <HeimdallNav language={language} />
 
-        <section className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-5 sm:py-24">
+        <section className="chapter-frame">
           <div className="max-w-5xl">
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.22em] text-[#F7D784]">
-              <Icon className="h-4 w-4" /> {badge}
-            </div>
-            <h1 className="mt-8 break-words text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-5xl md:text-7xl">
-              {title}
-            </h1>
-            <p className="mt-6 max-w-4xl text-base leading-8 text-white/64 sm:text-lg sm:leading-9">
-              {lead}
-            </p>
+            <Chapter>
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.22em] text-[#F7D784]">
+                <Icon className="h-4 w-4" /> {badge}
+              </div>
+              <h1 className="mt-8 break-words text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
+                {title}
+              </h1>
+              <p className="mt-6 max-w-4xl text-base leading-8 text-white/64 sm:text-lg sm:leading-9">
+                {lead}
+              </p>
+            </Chapter>
             {updated && <div className="mt-6 text-sm uppercase tracking-[0.18em] text-sky-200/70">{updated}</div>}
           </div>
         </section>
@@ -67,13 +70,13 @@ export default function HeimdallLegalLayout({
         <section className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-5 sm:pb-32">
           <div className="grid gap-6">
             {sections.map((section) => (
-              <article key={section.title} className="rounded-[32px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl sm:p-8">
-                <h2 className="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">{section.title}</h2>
+              <article key={section.title} className="border-t border-white/15 py-6">
+                <h2 className="text-xl font-semibold text-white sm:text-2xl">{section.title}</h2>
                 {section.text && <p className="mt-4 text-sm leading-7 text-white/62 sm:text-base sm:leading-8">{section.text}</p>}
                 {section.items && (
                   <div className="mt-5 grid gap-3">
                     {section.items.map((item) => (
-                      <div key={item} className="rounded-2xl border border-white/10 bg-black/20 px-4 py-4 text-sm leading-7 text-white/68 sm:text-base">
+                      <div key={item} className="border-l border-[#e8d49c]/40 pl-4 text-sm leading-7 text-white/75 sm:text-base">
                         {item}
                       </div>
                     ))}

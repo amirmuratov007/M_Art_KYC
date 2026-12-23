@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import HeimdallPageShell from '@/components/HeimdallPageShell'
 import { Activity, AlertTriangle, Network, ShieldCheck } from 'lucide-react'
 
@@ -8,14 +9,14 @@ const alerts = ["Связь с проблемным поставщиком", "Н
 export default function IntelligenceDashboard() {
   return (
     <HeimdallPageShell title="Интерактивная аналитическая панель" description="Демонстрационная панель HEIMDALL с картой связей, санкционным монитором и risk signals." switchHref="/intelligence-dashboard-en" switchLabel="EN">
-      <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-        <div className="max-w-5xl">
+      <section className="chapter-frame">
+        <Chapter>
           <div className="inline-flex items-center gap-3 rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
             <Activity className="h-4 w-4" /> HEIMDALL Platform
           </div>
           <h1 className="mt-10 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">Панель, которая показывает риск как систему связей</h1>
           <p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">Демонстрационный интерфейс показывает, как HEIMDALL соединяет данные о компаниях, людях, юрисдикциях, судебных сигналах и репутационных факторах.</p>
-        </div>
+        </Chapter>
       </section>
 
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">

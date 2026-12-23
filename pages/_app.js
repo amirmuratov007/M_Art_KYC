@@ -1,7 +1,10 @@
+import '@fontsource/oswald/600.css'
+import '@fontsource-variable/golos-text'
 import '@/styles/globals.css'
+import '@/styles/watch.css'
+import '@/styles/chapters.css'
 import Script from 'next/script'
 import { useEffect, useState } from 'react'
-import AnimatedCursor from '@/components/AnimatedCursor'
 import CookieConsentBanner from '@/components/CookieConsentBanner'
 import HeimdallAnalytics from '@/components/HeimdallAnalytics'
 import GlobalHomeEmblem from '@/components/GlobalHomeEmblem'
@@ -89,7 +92,6 @@ export default function App({ Component, pageProps }) {
         </Script>
       )}
 
-      {!isTelegramMiniApp && <AnimatedCursor />}
       {!isTelegramMiniApp && <HeimdallAnalytics analyticsAllowed={analyticsAllowed} />}
       {!isTelegramMiniApp && <GlobalHomeEmblem />}
       <a className="skip-to-content" href="#main-content">Перейти к содержанию</a>

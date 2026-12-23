@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 
 import Head from 'next/head'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -18,8 +19,8 @@ export default function Page() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-6">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               HEIMDALL Intelligence
             </div>
@@ -31,7 +32,7 @@ export default function Page() {
             <p className="mt-8 max-w-3xl text-lg leading-8 text-white/64">
               Financial executive screening and hidden risk assessment.
             </p>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-6">

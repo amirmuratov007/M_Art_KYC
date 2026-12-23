@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -185,24 +186,26 @@ export default function RecruitmentAgencies() {
         <section className="relative z-10 mx-auto max-w-7xl px-5 py-20 md:py-28">
           <div className="grid gap-14 lg:grid-cols-[1fr_0.9fr] lg:items-center">
             <div>
-              <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-4 py-2 text-sm text-sky-200">
-                {t.badge}
-              </div>
-              <h1 className="mt-8 max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
-                {t.title}
-              </h1>
-              <p className="mt-7 max-w-3xl text-lg leading-8 text-white/66 md:text-xl">
-                {t.lead}
-              </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Link href={language === 'ru' ? '/#lead' : '/en#lead'} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold shadow-[0_0_45px_rgba(56,189,248,0.30)] transition hover:bg-sky-400">
-                  {t.cta1}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href={language === 'ru' ? '/' : '/en'} className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-7 py-4 font-semibold transition hover:border-sky-300/35">
-                  {t.back}
-                </Link>
-              </div>
+              <Chapter>
+                <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-4 py-2 text-sm text-sky-200">
+                  {t.badge}
+                </div>
+                <h1 className="mt-8 max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
+                  {t.title}
+                </h1>
+                <p className="mt-7 max-w-3xl text-lg leading-8 text-white/66 md:text-xl">
+                  {t.lead}
+                </p>
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                  <Link href={language === 'ru' ? '/#lead' : '/en#lead'} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold shadow-[0_0_45px_rgba(56,189,248,0.30)] transition hover:bg-sky-400">
+                    {t.cta1}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <Link href={language === 'ru' ? '/' : '/en'} className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-7 py-4 font-semibold transition hover:border-sky-300/35">
+                    {t.back}
+                  </Link>
+                </div>
+              </Chapter>
             </div>
 
             <div className="rounded-[38px] border border-sky-300/20 bg-white/[0.045] p-6 shadow-premium backdrop-blur-2xl">

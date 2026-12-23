@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { ArrowLeft, Search, ShieldCheck } from 'lucide-react'
@@ -19,8 +20,8 @@ export default function NotFoundPage() {
           </Link>
         </header>
 
-        <section className="mx-auto flex min-h-[72vh] max-w-6xl items-center py-14">
-          <div className="max-w-3xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="flex items-center gap-3 text-sm uppercase tracking-[0.22em] text-[#F7D784]">
               <ShieldCheck className="h-5 w-5" />
               Ошибка 404
@@ -39,7 +40,7 @@ export default function NotFoundPage() {
                 Все услуги
               </Link>
             </div>
-          </div>
+          </Chapter>
         </section>
       </main>
     </>

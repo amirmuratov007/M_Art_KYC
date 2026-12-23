@@ -1,5 +1,6 @@
 
 import Head from 'next/head'
+import Chapter from '@/components/Chapter'
 import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
 import HeimdallRelatedArticles from '@/components/HeimdallRelatedArticles'
@@ -22,6 +23,7 @@ export default function IntelligenceJournalHub() {
         </div>
 
         <HeimdallNav language="ru" />
+        <Chapter><div>HEIMDALL</div><h1>Материалы аналитиков</h1><p>Разборы сделок, деловых связей и рисков найма.</p></Chapter>
         <HeimdallRelatedArticles />
         <HeimdallFooter />
       </main>

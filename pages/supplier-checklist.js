@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -122,8 +123,8 @@ export default function SupplierChecklistPage() {
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-5 md:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:items-start">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#F7D784]">
               <ShieldCheck className="h-4 w-4" />
               Лид-магнит HEIMDALL
@@ -146,7 +147,7 @@ export default function SupplierChecklistPage() {
                 Проверка поставщика из Китая
               </Link>
             </div>
-          </div>
+          </Chapter>
 
           <form id="get-checklist" onSubmit={submit} className="rounded-[36px] border border-white/10 bg-white/[0.055] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-2xl md:p-8">
             <div className="flex items-start gap-4">

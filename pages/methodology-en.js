@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
@@ -28,8 +29,8 @@ export default function MethodologyEnPage() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-5">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               Intelligence Methodology
             </div>
@@ -41,7 +42,7 @@ export default function MethodologyEnPage() {
             <p className="mt-8 max-w-3xl text-lg leading-8 text-white/64 md:text-xl md:leading-9">
               We verify not only facts, but the relationships between them. The goal is to produce decision-grade intelligence, not a disconnected data dump.
             </p>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 pb-32 sm:px-5 md:grid-cols-2 lg:grid-cols-3">

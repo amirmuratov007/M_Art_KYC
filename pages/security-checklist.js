@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react'
@@ -112,8 +113,8 @@ export default function SecurityChecklistPage() {
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 py-20 md:py-24">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
               <ShieldCheck className="h-4 w-4" />
               HEIMDALL Security Checklist
@@ -129,7 +130,7 @@ export default function SecurityChecklistPage() {
                 <span key={item} className="rounded-full border border-white/10 bg-white/[0.06] px-4 py-2">{item}</span>
               ))}
             </div>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">

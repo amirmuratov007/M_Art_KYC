@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -43,20 +44,22 @@ export default function ClientAppPage() {
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-5 sm:py-24 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+        <section className="chapter-frame">
           <div>
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
-              <Smartphone className="h-4 w-4" />
-              HEIMDALL Client App
-            </div>
+            <Chapter>
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
+                <Smartphone className="h-4 w-4" />
+                HEIMDALL Client App
+              </div>
 
-            <h1 className="mt-9 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">
-              Мобильный клиентский контур HEIMDALL
-            </h1>
+              <h1 className="mt-9 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">
+                Мобильный клиентский контур HEIMDALL
+              </h1>
 
-            <p className="mt-9 max-w-3xl text-xl leading-9 text-white/64">
-              Не просто страница. Это закрытый клиентский интерфейс для телефона: проверки, отчеты, риск-сигналы и быстрые запросы по действующему договору сопровождения.
-            </p>
+              <p className="mt-9 max-w-3xl text-xl leading-9 text-white/64">
+                Не просто страница. Это закрытый клиентский интерфейс для телефона: проверки, отчеты, риск-сигналы и быстрые запросы по действующему договору сопровождения.
+              </p>
+            </Chapter>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link href="/app-download" className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold text-white shadow-[0_0_45px_rgba(56,189,248,0.28)]">

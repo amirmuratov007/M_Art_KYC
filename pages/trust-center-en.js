@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -42,8 +43,8 @@ export default function TrustCenterEnPage() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto max-w-7xl px-4 py-24 sm:px-5">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               <ShieldCheck className="h-4 w-4" />
               Trust Center
@@ -56,7 +57,7 @@ export default function TrustCenterEnPage() {
               <Link href="/sample-reports-en" className="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#D6A84F] px-6 py-4 font-semibold text-[#050816]">View sample reports <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/methodology-en" className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-6 py-4 font-semibold text-white/85">Methodology</Link>
             </div>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 pb-20 sm:px-5 md:grid-cols-2 xl:grid-cols-4">

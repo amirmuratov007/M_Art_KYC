@@ -16,6 +16,7 @@ const ruMenu = [
       ['Глубокая проверка сделки', '/due-diligence-russia'],
       ['Мониторинг контрагентов', '/business-support'],
       ['Проверка кандидатов и руководителей', '/proverka-kandidatov'],
+      ['Риск-тесты', '/risk-test'],
       ['Единый прайс', '/pricing']
     ]
   },
@@ -30,7 +31,7 @@ const ruMenu = [
     ]
   },
   {
-    title: 'Международные проверки',
+    title: 'За рубежом',
     href: '/proverka-kontragenta-dubai',
     items: [
       ['Контрагент в Дубае', '/proverka-kontragenta-dubai'],
@@ -74,11 +75,12 @@ const enMenu = [
     title: 'Services',
     href: '/services-en',
     items: [
-      ['Corporate Intelligence', '/corporate-intelligence'],
+      ['Corporate Intelligence', '/counterparty-check-before-deal'],
       ['Executive Background Check', '/executive-background-check-en'],
       ['CFO Screening', '/cfo-screening-en'],
       ['Procurement Risk Check', '/procurement-risk-check-en'],
       ['Background Check', '/background-check'],
+      ['Risk tests', '/risk-test-en'],
       ['Internal Investigations', '/internal-investigations-en'],
       ['Pricing', '/pricing-en']
     ]
@@ -148,11 +150,14 @@ export default function HeimdallNav({ language, languageHref: languageHrefOverri
 
   return (
     <>
-      <header className="heimdall-primary-nav relative z-[9000] border-b border-white/10 bg-[#050816]/95 backdrop-blur-2xl">
+      <header className="heimdall-primary-nav relative z-[9000] border-b border-white/15 bg-[#111111]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-5">
-          <HeimdallLogo href={ru ? '/' : '/en'} />
+          <Link href={ru ? '/' : '/en'} className="watch-brand">
+            <img src="/heimdall-logo-mark.png" alt="HEIMDALL" />
+            <span aria-hidden="true">HEIMDALL</span>
+          </Link>
 
-          <nav aria-label={ru ? 'Основная навигация' : 'Primary navigation'} className="hidden items-center gap-1 lg:flex">
+          <nav aria-label={ru ? 'Основная навигация' : 'Primary navigation'} className="hidden items-center xl:flex">
             {menu.map((group) => (
               <div
                 key={group.title}
@@ -187,32 +192,30 @@ export default function HeimdallNav({ language, languageHref: languageHrefOverri
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link href="/account" className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 transition hover:border-sky-300/30 hover:text-sky-100">
-              <UserRound className="h-4 w-4" />
-              {ru ? 'Кабинет' : 'Account'}
+          <div className="watch-actions ml-auto flex items-center gap-4 xl:ml-0">
+            <Link href="/account" aria-label={ru ? 'Личный кабинет' : 'Client account'} title={ru ? 'Личный кабинет' : 'Client account'} className="hidden sm:inline-flex">
+              <UserRound className="h-5 w-5" />
             </Link>
 
             {canSwitchLanguage && (
-              <Link href={languageHref} className="rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80">
+              <Link href={languageHref} className="py-2 text-sm">
                 {ru ? 'EN' : 'RU'}
               </Link>
             )}
 
-            <button type="button" onClick={() => setContactOpen(true)} className="rounded-md bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-400">
+            <button type="button" onClick={() => setContactOpen(true)} className="hidden border border-white/60 px-5 py-2.5 text-sm font-medium transition hover:bg-white hover:text-black sm:block">
               {ru ? 'Связаться' : 'Contact'}
             </button>
           </div>
 
-          <button type="button" aria-label={ru ? 'Открыть меню' : 'Open menu'} onClick={() => setMobileOpen(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-white lg:hidden">
+          <button type="button" aria-label={ru ? 'Открыть меню' : 'Open menu'} onClick={() => setMobileOpen(true)} className="inline-flex h-11 w-11 items-center justify-center text-white xl:hidden">
             <Menu className="h-5 w-5" />
           </button>
         </div>
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-[9999] overflow-x-hidden bg-[#050816] text-white lg:hidden">
-          <div className="absolute inset-0 bg-[#050816]" />
+        <div className="watch-menu fixed inset-0 z-[9999] overflow-x-hidden bg-[#111111] text-white xl:hidden">
 
           <div className="relative z-10 flex h-dvh min-h-screen flex-col">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">

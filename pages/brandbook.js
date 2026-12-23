@@ -1,19 +1,20 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 
 const palette = [
-  ['#050816', 'Глубокий чёрный', 'основной фон'],
-  ['#08111F', 'Полуночный синий', 'секции и карточки'],
-  ['#1E3A5F', 'Стальной синий', 'границы и структура'],
-  ['#93C5FD', 'Ледяной синий', 'акценты и ссылки'],
-  ['#38BDF8', 'Исполнительный циан', 'CTA и интерактив']
+  ['#111111', 'Тушь', 'основной фон'],
+  ['#181818', 'Графит', 'рабочие поверхности'],
+  ['#F5F4EF', 'Бумага', 'заголовки и светлые разделы'],
+  ['#BDBDBD', 'Серебро', 'пояснения'],
+  ['#FF5026', 'Киноварь', 'кнопки и акценты']
 ]
 
 const sections = [
   ['Позиционирование', 'HEIMDALL - премиальная компания в сфере корпоративной разведки, проверки рисков, due diligence и проверки кандидатов.'],
   ['Характер бренда', 'Спокойная сила, конфиденциальность, точность, стратегическое мышление и executive-level подача.'],
   ['Голос бренда', 'Кратко, уверенно, аналитично. Без шума, хайпа и дешёвых маркетинговых обещаний.'],
-  ['Визуальный стиль', 'Dark finance, intelligence infrastructure, premium legal advisory и скандинавский минимализм.']
+  ['Типографика', 'Заголовки набраны узким Oswald, основной текст и элементы управления - шрифтом Golos Text.']
 ]
 
 export default function BrandbookRu() {
@@ -42,8 +43,8 @@ export default function BrandbookRu() {
           </div>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
               Корпоративный брендбук
             </div>
@@ -55,7 +56,7 @@ export default function BrandbookRu() {
             <p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">
               Визуальная и смысловая система бренда для премиальной компании в сфере корпоративной разведки и проверки рисков.
             </p>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">
@@ -75,7 +76,7 @@ export default function BrandbookRu() {
               <div>
                 <div className="text-sm uppercase tracking-[0.25em] text-sky-300/80">Логотип</div>
                 <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Знак наблюдения и структуры</h2>
-                <p className="mt-6 text-lg leading-8 text-white/62">Монограмма H построена как строгий intelligence-symbol: вертикальные опоры, структура, контроль и точность.</p>
+                <p className="mt-6 text-lg leading-8 text-white/62">На эмблеме шлем стража в центре крылатого щита. На сайте знак используется в серебристом варианте на тёмном фоне.</p>
               </div>
               <div className="rounded-[34px] border border-sky-300/20 bg-[#07101f] p-10">
                 <img src="/heimdall-logo-full.png" alt="HEIMDALL logo" className="w-full" />

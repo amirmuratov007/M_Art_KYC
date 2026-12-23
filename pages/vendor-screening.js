@@ -1,3 +1,6 @@
+import Chapter from '@/components/Chapter'
+import HeimdallNav from '@/components/HeimdallNav'
+import HeimdallFooter from '@/components/HeimdallFooter'
 import Head from 'next/head'
 
 export default function Page() {
@@ -8,19 +11,22 @@ export default function Page() {
         <meta name="description" content="Проверка поставщиков и подрядчиков перед сотрудничеством." />
       </Head>
 
-      <main className="min-h-screen bg-[#050816] text-white px-5 py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
-            HEIMDALL Intelligence
-          </div>
+      <main className="min-h-screen text-white">
+        <HeimdallNav language="ru" />
+        <div className="legacy-chapter">
+          <Chapter>
+            <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
+              HEIMDALL Intelligence
+            </div>
 
-          <h1 className="mt-10 text-5xl font-semibold tracking-[-0.06em] md:text-7xl">
-            Проверка поставщиков
-          </h1>
+            <h1 className="mt-10 text-5xl font-semibold tracking-[-0.06em] md:text-7xl">
+              Проверка поставщиков
+            </h1>
 
-          <p className="mt-10 text-xl leading-9 text-white/65">
-            Проверка поставщиков и подрядчиков перед сотрудничеством.
-          </p>
+            <p className="mt-10 text-xl leading-9 text-white/65">
+              Проверка поставщиков и подрядчиков перед сотрудничеством.
+            </p>
+          </Chapter>
 
           <section className="mt-16 grid gap-5 md:grid-cols-2">
             <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
@@ -61,6 +67,7 @@ export default function Page() {
             </div>
           </section>
         </div>
+        <HeimdallFooter language="ru" />
       </main>
     </>
   )

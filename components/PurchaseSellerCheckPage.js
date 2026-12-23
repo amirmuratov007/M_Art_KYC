@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -19,7 +20,7 @@ const iconMap = {
 export default function PurchaseSellerCheckPage({ content }) {
   const HeroIcon = iconMap[content.icon] || ShieldCheck
   const language = content.language || 'ru'
-  const leadHref = language === 'ru' ? '/#lead' : '/?lang=en#lead'
+  const leadHref = '#purchase-check-request'
   const homeHref = language === 'ru' ? '/' : '/?lang=en'
 
   return (
@@ -35,10 +36,7 @@ export default function PurchaseSellerCheckPage({ content }) {
       </Head>
 
       <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
-        <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.24),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(214,168,79,0.14),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
-          <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:52px_52px]" />
-        </div>
+        <div className="fixed inset-0 pointer-events-none bg-[#111713]" />
 
         <HeimdallNav language={language} />
 
@@ -50,43 +48,40 @@ export default function PurchaseSellerCheckPage({ content }) {
           <span className="text-white/70">{content.breadcrumb}</span>
         </div>
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 py-20 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.22em] text-[#F7D784]">
-              <HeroIcon className="h-4 w-4" /> {content.kicker}
-            </div>
-            <h1 className="mt-9 max-w-5xl text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-7xl">
-              {content.title}
-            </h1>
-            <p className="mt-9 max-w-3xl text-xl leading-9 text-white/64">
-              {content.description}
-            </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href={leadHref} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold text-white shadow-[0_0_45px_rgba(56,189,248,0.28)] transition hover:bg-sky-400">
-                {content.cta} <ArrowRight className="h-4 w-4" />
-              </Link>
-              <a href="#scope" className="inline-flex items-center justify-center gap-3 rounded-2xl border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-7 py-4 font-semibold text-[#F7D784] transition hover:border-[#D6A84F]/45">
-                {content.secondaryCta}
-              </a>
-            </div>
+        <section className="editorial-service-hero relative z-10">
+          <div className="editorial-service-scene" aria-hidden="true" />
+          <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-20">
+          <div className="max-w-3xl">
+            <Chapter>
+              <div className="inline-flex items-center gap-3 text-sm text-[#F7D784]">
+                <HeroIcon className="h-4 w-4" /> {content.kicker}
+              </div>
+              <h1 className="mt-7 max-w-3xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+                {content.title}
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
+                {content.description}
+              </p>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                <Link href={leadHref} className="inline-flex items-center justify-center gap-3 bg-[#e8d49c] px-7 py-4 font-semibold text-[#151914] transition hover:bg-white">
+                  {content.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <a href="#scope" className="inline-flex items-center justify-center gap-3 border border-white/30 px-7 py-4 font-semibold text-white transition hover:bg-white/10">
+                  {content.secondaryCta}
+                </a>
+              </div>
+            </Chapter>
           </div>
 
-          <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl">
-            <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#07101f]/90 p-7">
-              <div className="text-sm uppercase tracking-[0.25em] text-[#F7D784]/80">{content.cardLabel}</div>
-              <div className="mt-8 grid gap-4">
-                {content.cardItems.map((item) => (
-                  <div key={item} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/25 px-5 py-4 text-sm text-white/72">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F7D784]" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
-        {content.filmVariant && <ServiceStoryFilm variant={content.filmVariant} />}
+        <section className="relative z-10 mx-auto max-w-7xl px-5 py-12">
+          <h2 className="text-xl font-semibold text-[#F7D784]">{content.cardLabel}</h2>
+          <ul className="mt-5 grid gap-x-8 md:grid-cols-2">{content.cardItems.map((item) => <li key={item} className="flex gap-3 border-t border-white/15 py-4 text-sm leading-6 text-white/80"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#F7D784]" />{item}</li>)}</ul>
+        </section>
+
+        {content.filmVariant && language === 'ru' && <ServiceStoryFilm variant={content.filmVariant} />}
 
         <section id="scope" className="relative z-10 mx-auto max-w-7xl px-5 pb-24">
           <div className="mb-10 max-w-4xl">
@@ -176,7 +171,7 @@ export default function PurchaseSellerCheckPage({ content }) {
           </div>
         </section>
 
-        <section id="purchase-check-request" className="relative z-10 mx-auto max-w-7xl px-5 pb-28">
+        <section id="purchase-check-request" className="relative z-10 mx-auto max-w-7xl scroll-mt-28 px-5 pb-28">
           <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
             <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-8 backdrop-blur-2xl">
               <div className="text-sm uppercase tracking-[0.24em] text-[#F7D784]/80">{content.finalKicker}</div>

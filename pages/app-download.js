@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -28,20 +29,22 @@ export default function AppDownloadPage() {
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-5 sm:py-20 lg:grid-cols-[1fr_0.78fr] lg:items-center">
+        <section className="chapter-frame">
           <div>
-            <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
-              <Download className="h-4 w-4" />
-              HEIMDALL Client App
-            </div>
+            <Chapter>
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-[#F7D784]">
+                <Download className="h-4 w-4" />
+                HEIMDALL Client App
+              </div>
 
-            <h1 className="mt-8 text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
-              Установить клиентское приложение
-            </h1>
+              <h1 className="mt-8 text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+                Установить клиентское приложение
+              </h1>
 
-            <p className="mt-7 max-w-3xl text-base leading-8 text-white/64 sm:text-xl sm:leading-9">
-              Рабочий вход для клиентов HEIMDALL: проверки, статусы, отчеты и новые запросы. Приложение устанавливается на телефон как PWA и открывает реальный личный кабинет.
-            </p>
+              <p className="mt-7 max-w-3xl text-base leading-8 text-white/64 sm:text-xl sm:leading-9">
+                Рабочий вход для клиентов HEIMDALL: проверки, статусы, отчеты и новые запросы. Приложение устанавливается на телефон как PWA и открывает реальный личный кабинет.
+              </p>
+            </Chapter>
 
             <div className="mt-9 grid max-w-xl gap-4 sm:grid-cols-2">
               <Link href="/account" className="inline-flex items-center justify-center gap-3 rounded-2xl bg-sky-500 px-7 py-4 font-semibold text-white shadow-[0_0_45px_rgba(56,189,248,0.30)]">

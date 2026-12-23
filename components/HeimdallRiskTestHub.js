@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Link from 'next/link'
 import { ArrowRight, Gauge, ShieldCheck, Sparkles } from 'lucide-react'
 import { riskTestCatalog } from '@/components/HeimdallRiskTest'
@@ -7,17 +8,19 @@ export default function HeimdallRiskTestHub({ language = 'ru' }) {
   return (
     <section id="risk-tests" className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-5 md:py-24">
       <div className="rounded-[38px] border border-white/10 bg-white/[0.045] p-5 shadow-[0_30px_100px_rgba(0,0,0,0.35)] backdrop-blur-2xl sm:p-8">
-        <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F7D784]">
-            <Sparkles className="h-4 w-4" />
-            {ru ? 'Бесплатные риск-тесты' : 'Free risk tests'}
-          </div>
-          <h1 className="mt-6 text-4xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl">
-            {ru ? 'Выберите ситуацию и получите быстрый риск-профиль' : 'Choose a situation and get a quick risk profile'}
-          </h1>
-          <p className="mt-6 text-base leading-8 text-white/64 sm:text-lg">
-            {ru ? 'Это не расследование и не юридическое заключение. Тесты помогают быстро понять, есть ли красные флаги и нужна ли ручная проверка HEIMDALL.' : 'These tests are not investigations or legal opinions. They help identify red flags and whether a manual HEIMDALL review is needed.'}
-          </p>
+        <div>
+          <Chapter>
+            <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F7D784]">
+              <Sparkles className="h-4 w-4" />
+              {ru ? 'Бесплатные риск-тесты' : 'Free risk tests'}
+            </div>
+            <h1 className="mt-6 text-4xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl">
+              {ru ? 'Выберите ситуацию и получите быстрый риск-профиль' : 'Choose a situation and get a quick risk profile'}
+            </h1>
+            <p className="mt-6 text-base leading-8 text-white/64 sm:text-lg">
+              {ru ? 'Это не расследование и не юридическое заключение. Тесты помогают быстро понять, есть ли красные флаги и нужна ли ручная проверка HEIMDALL.' : 'These tests are not investigations or legal opinions. They help identify red flags and whether a manual HEIMDALL review is needed.'}
+            </p>
+          </Chapter>
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">

@@ -1,1 +1,9 @@
-export default function Page(){return <div style={{padding:'40px',background:'#050816',minHeight:'100vh',color:'white'}}>Проверка руководителей SEO Page</div>}
+import { ChapterPage } from '@/components/Chapter'
+import Link from 'next/link'
+
+export default function Management() {
+  return <ChapterPage title="Проверка руководителей">
+    <p>Перед назначением сверим опыт кандидата, его связи с поставщиками и участие в других компаниях.</p>
+    <Link href="/proverka-kandidata-na-rukovodyashchuyu-dolzhnost">Как проходит проверка</Link>
+  </ChapterPage>
+}

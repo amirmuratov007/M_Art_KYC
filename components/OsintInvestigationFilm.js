@@ -152,7 +152,7 @@ export default function OsintInvestigationFilm() {
           <div>
             <div className="text-sm uppercase text-[#F7D784]/80">Цифровое расследование</div>
             <h2 className="mt-5 text-3xl font-semibold sm:text-5xl">Как разрозненные следы превращаются в решение</h2>
-            <p className="mt-5 max-w-xl text-base leading-8 text-white/62 sm:text-lg">Короткая история одной проверки. Четыре этапа показывают, где возникает факт, как обнаруживается связь и почему итоговый вывод можно проверить.</p>
+            <p className="mt-5 max-w-xl text-base leading-8 text-white/62 sm:text-lg">Вымышленный пример показывает, как аналитик сопоставляет источники, проверяет связи и готовит вывод для сделки.</p>
 
             <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
               {chapters.map((chapter, index) => (
@@ -171,7 +171,7 @@ export default function OsintInvestigationFilm() {
 
           <div
             ref={stageRef}
-            className="film-stage-shell"
+            className={`film-stage-shell ${paused ? 'film-stage-paused' : ''}`}
             onPointerMove={onPointerMove}
             onPointerLeave={resetTilt}
           >

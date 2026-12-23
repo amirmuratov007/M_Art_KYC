@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -5,6 +6,7 @@ import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
 import ContactModal from '@/components/ContactModal'
 import ServiceStoryFilm from '@/components/ServiceStoryFilm'
+import DecisionTrail from '@/components/DecisionTrail'
 import { ArrowRight, CheckCircle2, FileSearch, ShieldCheck, AlertTriangle } from 'lucide-react'
 
 const signals = ["регистрация, деловой профиль и признаки реальной деятельности", "совпадение сайта, документов, контактов, адресов и банковских реквизитов", "проверка производственного профиля и признаков посредника", "негативные публикации, экспортные сигналы и комплаенс-риски"]
@@ -21,19 +23,19 @@ export default function Page() {
         <link rel="canonical" href="https://www.heimdall-group.ru/proverka-postavshchika-iz-kitaya" />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="editorial-inner min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.22),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(214,168,79,0.12),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
           <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:52px_52px]" />
         </div>
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-5 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               <ShieldCheck className="h-4 w-4" />
-              China Supplier Verification
+              Проверка зарубежного поставщика
             </div>
 
             <h1 className="mt-9 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">
@@ -54,7 +56,7 @@ export default function Page() {
                 Пример отчета
               </Link>
             </div>
-          </div>
+          </Chapter>
 
           <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl">
             <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#07101f]/90 p-7">
@@ -75,6 +77,7 @@ export default function Page() {
         </section>
 
         <ServiceStoryFilm variant="china" />
+        <DecisionTrail variant="supplier" language="ru" />
 
         <section className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-5">
           <div className="grid gap-6 lg:grid-cols-[0.82fr_1fr]">

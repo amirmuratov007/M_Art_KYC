@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -71,16 +72,16 @@ export default function InternalInvestigationsEnPage() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 py-20 md:py-24 lg:grid-cols-[1fr_0.72fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.22em] text-[#F7D784]">
-              Internal investigations
+              Corporate security
             </div>
             <h1 className="mt-9 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-7xl">
-              Detect internal misconduct before it becomes a criminal case, loss or public scandal
+              Internal investigations
             </h1>
             <p className="mt-8 max-w-4xl text-lg leading-9 text-white/64 md:text-xl">
-              HEIMDALL helps owners and executives investigate internal risks: collusion, leaks, conflicts of interest, procurement schemes, access abuse and process violations. The service is built as a lawful corporate investigation, not as a grey-area operation.
+              We reconstruct the timeline of a data leak, procurement dispute or misuse of access. Our report separates verified facts from open questions and identifies where controls failed.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <button onClick={() => openContact('Internal investigation')} className="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#D6A84F] px-7 py-4 font-semibold text-[#050816] shadow-[0_0_45px_rgba(214,168,79,0.24)]">
@@ -90,7 +91,7 @@ export default function InternalInvestigationsEnPage() {
                 Security outsourcing
               </Link>
             </div>
-          </div>
+          </Chapter>
 
           <div className="rounded-[36px] border border-[#D6A84F]/20 bg-[#D6A84F]/[0.06] p-6 backdrop-blur-2xl">
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-[#D6A84F]/25 bg-[#D6A84F]/10 text-[#F7D784]">

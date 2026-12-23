@@ -1,19 +1,20 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 
 const palette = [
-  ['#050816', 'Deep Black', 'primary background'],
-  ['#08111F', 'Midnight Navy', 'sections and cards'],
-  ['#1E3A5F', 'Steel Blue', 'borders and structure'],
-  ['#93C5FD', 'Ice Blue', 'accents and links'],
-  ['#38BDF8', 'Executive Cyan', 'CTA and interaction']
+  ['#111111', 'Ink', 'primary background'],
+  ['#181818', 'Graphite', 'working surfaces'],
+  ['#F5F4EF', 'Paper', 'headlines and light sections'],
+  ['#BDBDBD', 'Silver', 'secondary text'],
+  ['#FF5026', 'Vermilion', 'actions and highlights']
 ]
 
 const sections = [
   ['Positioning', 'HEIMDALL is a premium corporate intelligence, due diligence and candidate screening advisory firm.'],
   ['Brand Character', 'Calm authority, confidentiality, precision, strategic thinking and executive-level presentation.'],
   ['Tone of Voice', 'Concise, confident and analytical. No noise, no hype and no cheap marketing promises.'],
-  ['Visual Style', 'Dark finance, intelligence infrastructure, premium legal advisory and Scandinavian minimalism.']
+  ['Typography', 'Oswald for condensed headlines, Golos Text for body copy and controls.']
 ]
 
 export default function BrandbookRu() {
@@ -32,7 +33,7 @@ export default function BrandbookRu() {
 
         <header className="relative z-10 border-b border-white/10 bg-[#050816]/70 backdrop-blur-2xl">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-            <Link href="/">
+            <Link href="/en">
               <img src="/heimdall-logo-full.png" alt="HEIMDALL" className="h-12 w-auto" />
             </Link>
             <div className="flex gap-3">
@@ -42,8 +43,8 @@ export default function BrandbookRu() {
           </div>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
               Corporate Brandbook
             </div>
@@ -55,7 +56,7 @@ export default function BrandbookRu() {
             <p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">
               A visual and strategic identity system for a premium corporate intelligence and risk advisory firm.
             </p>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">
@@ -75,7 +76,7 @@ export default function BrandbookRu() {
               <div>
                 <div className="text-sm uppercase tracking-[0.25em] text-sky-300/80">Logo</div>
                 <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] md:text-6xl">A symbol of observation and structure</h2>
-                <p className="mt-6 text-lg leading-8 text-white/62">The H monogram is built as a strict intelligence symbol: vertical pillars, structure, control and precision.</p>
+                <p className="mt-6 text-lg leading-8 text-white/62">The guardian’s helmet sits in a winged shield. The website uses a silver version against a dark background.</p>
               </div>
               <div className="rounded-[34px] border border-sky-300/20 bg-[#07101f] p-10">
                 <img src="/heimdall-logo-full.png" alt="HEIMDALL logo" className="w-full" />

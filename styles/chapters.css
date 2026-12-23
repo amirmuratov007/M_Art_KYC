@@ -1,0 +1,252 @@
+/* Public chapters. Keep account, administration, the mini app and printable reports independent. */
+@media screen {
+  body:has(.chapter)::before, main:has(.chapter) > .fixed.pointer-events-none,
+  .editorial-service-hero:has(.chapter) > .editorial-service-scene { display: none; }
+
+  main:has(.chapter) { background: var(--ink); color: var(--paper); overflow-x: clip; }
+  main:has(.chapter) > header:not(.heimdall-primary-nav) { background: var(--ink); }
+  main:has(.chapter) :is(h1,h2,h3,.uppercase) { letter-spacing: 0 !important; }
+  main:has(.chapter) :is(h2,h3):not(.directory-title h2) { font-family: var(--print); font-weight: 600; }
+  main:has(.chapter) :is(.rounded-2xl,.rounded-3xl,[class*="rounded-["]) {
+    border-radius: 3px;
+    box-shadow: none;
+  }
+  main:has(.chapter) :is([class*="bg-[#07101f]"],[class*="bg-[#050816]"],[class*="bg-[#08111f]"]) {
+    background-color: #181818;
+  }
+  main:has(.chapter) :is([class*="text-sky-"],[class*="text-[#F7D784]"],[class*="text-[#e8d49c]"]) { color: #ff825d; }
+  main:has(.chapter) :is([class*="border-sky-"],[class*="border-[#D6A84F]"]) { border-color: #ffffff38; }
+  main:has(.chapter) :is([class*="bg-sky-"][class*="/"],[class*="bg-[#D6A84F]/"],.bg-gradient-to-br) {
+    background: #ffffff08;
+  }
+  main:has(.chapter) :is(a,button):is(.bg-sky-500,[class*="bg-[#e8d49c]"],[class*="bg-[#F7D784]"]) {
+    color: #121212;
+    background: var(--signal);
+    border-radius: 2px;
+    box-shadow: none;
+  }
+  main:has(.chapter) :is(a,button).bg-sky-500:hover { background: #ff815e; }
+  main:has(.chapter) :is(.text-white\/60,.text-white\/64,.text-white\/65) { color: #bdbdbd; }
+  main:has(.chapter) .heimdall-primary-nav nav a { color: #eee; }
+  main:has(.chapter) .heimdall-primary-nav nav a:hover { color: var(--signal); }
+  main:has(.chapter) .heimdall-footer a:hover { color: #fff; }
+
+  .chapter-frame, .legacy-chapter, .chapter {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+  }
+  .chapter-frame, .legacy-chapter {
+    width: calc(100% - var(--gutter)*2);
+    max-width: 1540px;
+    margin-inline: auto;
+    margin-bottom: 60px;
+  }
+  .chapter-frame > :not(.chapter):not(:has(.chapter)), .legacy-chapter > section { margin-top: 40px; }
+  .chapter-frame > div[class*="rounded-"] {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+  .chapter-frame > div[class*="rounded-"] > div:first-child {
+    border: none;
+    padding: 0;
+    background: transparent;
+  }
+  .chapter-frame > div[class*="rounded-"] > div > :is(.grid,.space-y-4,.space-y-3) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .chapter-frame > div[class*="rounded-"] > div > :is(.grid,.space-y-4,.space-y-3) > div {
+    border: none;
+    border-top: 1px solid #ffffff47;
+    border-radius: 0;
+    padding: 18px 8px 0 0;
+    background: none;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .chapter-frame > :is(form,.support-cycle) { margin-inline: auto; max-width: 980px; }
+  .editorial-service-hero:has(.chapter) { background: var(--ink); margin-bottom: 42px; }
+  .editorial-service-hero:has(.chapter) > div:last-child,
+  .editorial-service-hero:has(.chapter) > div:last-child > div:has(.chapter) {
+    max-width: none;
+    padding: 0;
+  }
+  .service-directory:has(.chapter) > div { padding-top: 0; }
+  .service-directory .directory-list { margin-top: 45px; }
+  .chapter-frame > :not(.chapter):has(> .chapter) { max-width: none; }
+  main:has(.chapter) > article:has(> .chapter) { padding-top: 0; }
+  main:has(.chapter) > article > .chapter { margin-bottom: 40px; }
+  main:has(.chapter) > section:has(> .grid > div > .chapter) > .grid { display: block; }
+  main:has(.chapter) > section:has(> .grid > div > .chapter) > .grid > div + div { margin-top: 38px; }
+
+  /* Restore a full-bleed cover even inside the narrow journal reading column. */
+  .chapter {
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    padding-block: 62px;
+    padding-inline: max(var(--gutter), calc((100vw - 1540px) / 2));
+    min-height: clamp(490px, 67svh, 720px);
+    overflow: hidden;
+    background: #0e0e0e;
+    border-bottom: 1px solid #ffffff24;
+    color: var(--paper);
+  }
+  .chapter-view {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 58%;
+    display: grid;
+    place-items: center;
+    mask-image: linear-gradient(90deg, transparent, black 32%);
+    pointer-events: none;
+  }
+  .chapter-photo {
+    width: 100%;
+    aspect-ratio: 3/2;
+    position: relative;
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    clip-path: inset(0.5%);
+    mask-image: linear-gradient(transparent,black 9%,black 90%,transparent);
+  }
+  .chapter-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .chapter-motion {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    right: var(--gutter);
+    bottom: 24px;
+    background: #121212b8;
+    border: 1px solid #ffffff91;
+    border-radius: 50%;
+    color: #fff;
+  }
+  .chapter-motion:hover { background: var(--paper); color: var(--ink); }
+  .chapter-copy { width: 51%; min-width: 0; text-align: left; }
+  .chapter-copy > :first-child:not(h1):not(a) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font: 500 13px/1.5 'Courier New',monospace;
+    text-transform: uppercase;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    color: var(--paper) !important;
+    letter-spacing: 0;
+  }
+  .chapter-copy > :first-child:not(h1):not(a)::before {
+    content: "";
+    width: 38px;
+    height: 2px;
+    flex: none;
+    background: var(--signal);
+  }
+  .chapter-copy > :first-child:not(a) svg { display: none; }
+  main .chapter .chapter-copy h1 {
+    font: 600 66px/1.09 var(--print) !important;
+    margin: 19px 0 24px;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    letter-spacing: 0 !important;
+  }
+  main article .chapter .chapter-copy h1 { font-size: 46px !important; }
+  .chapter-copy > h1 + p, .chapter-copy > h1 + div > p {
+    margin-top: 0;
+    max-width: 540px;
+    font-size: 17px;
+    line-height: 1.62;
+    color: #ddd;
+  }
+  .chapter-copy > div:has(> :is(button,a)) { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 28px; }
+  .chapter-copy > div:has(> p) p { flex-basis: 100%; }
+  .chapter-copy > div:last-child > :is(a,button) {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 550;
+    background: none;
+  }
+  .chapter-copy > div:last-child > :is(button,a:first-child) {
+    background: var(--signal);
+    color: var(--ink);
+    padding: 10px 20px;
+  }
+  .chapter-copy > div:last-child > :is(a,button) + :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .chapter-copy > div:last-child > :is(button,a:first-child):hover { background: #ff805b; }
+  .chapter-copy > div:last-child svg { width: 18px; }
+  .chapter-copy > a { display: inline-flex; gap: 10px; align-items: center; }
+  .chapter-copy > a:hover { text-decoration: underline; }
+  .chapter-copy > a + div { margin-top: 20px; }
+  .chapter-copy > a + div + h1 { text-transform: none !important; }
+  .chapter-copy > a + div + h1 + div { color: #bbb; }
+  @media (max-width: 1359px) {
+    main .chapter .chapter-copy h1 { font-size: 54px !important; }
+    main article .chapter .chapter-copy h1 { font-size: 42px !important; }
+    .chapter-copy > h1 + p { font-size: 16px; }
+  }
+  @media (min-width: 901px) and (max-width: 1120px) {
+    main .chapter .chapter-copy h1 { font-size: 44px !important; }
+    .chapter { min-height: 420px; padding-block: 38px; }
+    .chapter-copy > div:last-child > :is(a,button) { font-size: 14px; }
+  }
+  @media (max-width: 900px) {
+    .chapter {
+      display: block;
+      padding: 0 0 36px;
+      min-height: 0;
+    }
+    .chapter-copy { width: auto; padding-inline: 6%; }
+    .chapter-view {
+      display: block;
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 6px;
+      mask-image: none;
+    }
+    .chapter-photo { margin-inline: auto; mask-image: linear-gradient(black 80%,transparent); }
+    .chapter-motion { top: 16px; right: 6%; bottom: auto; }
+    main .chapter .chapter-copy h1 { font-size: 40px !important; margin-block: 16px 18px; }
+    main article .chapter .chapter-copy h1 { font-size: 34px !important; }
+    .chapter-copy > :first-child:not(h1):not(a) { font-size: 11px; }
+    .chapter-copy > div:last-child:has(> :is(button,a)) { gap: 10px 20px; margin-top: 22px; align-items: flex-start; }
+    .chapter-copy > div:last-child > :is(a,button) { font-size: 14px; }
+    .chapter-frame { margin-bottom: 38px; }
+    main:has(.chapter) section h2 { font-size: 28px !important; line-height: 1.18 !important; overflow-wrap: anywhere; }
+    main:has(.chapter) section h3, main:has(.chapter) .directory-title h2 { font-size: 21px !important; }
+  }
+  @media (max-width: 420px) {
+    main .chapter .chapter-copy h1 { font-size: 33px !important; }
+    main article .chapter .chapter-copy h1 { font-size: 28px !important; }
+    .chapter-copy > h1 + p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chapter-motion { display: none; }
+  }
+}
+@media print {
+  .chapter-view, .chapter-motion { display: none; }
+}

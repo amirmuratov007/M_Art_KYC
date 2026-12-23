@@ -1,7 +1,9 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
+import DecisionTrail from '@/components/DecisionTrail'
 import SupportRequestForm from '@/components/SupportRequestForm'
 import { ArrowRight, AlertTriangle, Bell, Building2, CheckCircle2, FileSearch, Gauge, LockKeyhole, Network, ShieldCheck, UserSearch } from 'lucide-react'
 
@@ -80,16 +82,16 @@ export default function SecurityOutsourcingEnPage() {
         <link rel="canonical" href="https://www.heimdall-group.ru/security-outsourcing-en" />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="editorial-inner min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.24),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(14,165,233,0.14),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
           <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:52px_52px]" />
         </div>
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 py-20 md:py-24 lg:grid-cols-[1.04fr_0.96fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-sm uppercase tracking-[0.22em] text-[#F7D784]">
               <ShieldCheck className="h-4 w-4" /> Outsourced Security Department
             </div>
@@ -110,7 +112,7 @@ export default function SecurityOutsourcingEnPage() {
                 Business support
               </Link>
             </div>
-          </div>
+          </Chapter>
 
           <div className="rounded-[42px] border border-white/10 bg-white/[0.045] p-6 backdrop-blur-2xl">
             <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#07101f]/90 p-7">
@@ -127,7 +129,8 @@ export default function SecurityOutsourcingEnPage() {
           </div>
         </section>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">
+        <DecisionTrail variant="security" language="en" />
+        <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24 pt-16">
           <div className="mb-10 max-w-4xl">
             <div className="text-sm uppercase tracking-[0.24em] text-sky-300/80">When it is needed</div>
             <h2 className="mt-5 text-4xl font-semibold tracking-[-0.05em] md:text-6xl">An external security perimeter instead of chaotic checks</h2>

@@ -1,10 +1,11 @@
+import Chapter from '@/components/Chapter'
 import HeimdallPageShell from '@/components/HeimdallPageShell'
 
 export default function RiskIntelligencePublicPageEn() {
   return (
     <HeimdallPageShell title="Risk Intelligence Center" description="HEIMDALL structures data, links and risk signals into a single analytical picture." switchHref="/risk-intelligence" switchLabel="RU">
-      <section className="relative z-10 mx-auto max-w-7xl px-5 py-20">
-        <div className="max-w-4xl">
+      <section className="chapter-frame">
+        <Chapter>
           <div className="text-sm uppercase tracking-[0.28em] text-sky-300/80">HEIMDALL Intelligence Core</div>
           <h1 className="mt-6 text-5xl font-semibold tracking-[-0.06em] md:text-7xl">HEIMDALL Risk Intelligence Center</h1>
           <p className="mt-7 text-xl leading-9 text-white/66">We turn fragmented data, facts, relationships and risk signals into one analytical picture, helping businesses make decisions before risk becomes damage.</p>
@@ -12,7 +13,7 @@ export default function RiskIntelligencePublicPageEn() {
             <a href="#lead" className="rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white">Request a check</a>
             <a href="/analyst/heimdall-sa" className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm text-white/80">Analyst workspace</a>
           </div>
-        </div>
+        </Chapter>
 
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           {[

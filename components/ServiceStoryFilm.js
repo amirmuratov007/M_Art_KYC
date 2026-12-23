@@ -318,7 +318,7 @@ export default function ServiceStoryFilm({ variant }) {
   if (!story) return null
 
   const onPointerMove = (event) => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return
     const bounds = event.currentTarget.getBoundingClientRect()
     const x = (event.clientX - bounds.left) / bounds.width - 0.5
     const y = (event.clientY - bounds.top) / bounds.height - 0.5
@@ -340,6 +340,7 @@ export default function ServiceStoryFilm({ variant }) {
             <div className="story-film-eyebrow">{story.eyebrow}</div>
             <h2 className="mt-5 max-w-xl text-3xl font-semibold sm:text-5xl">{story.title}</h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-white/62 sm:text-lg">{story.intro}</p>
+            <p className="mt-3 text-sm text-white/55">Сюжет и персонажи вымышлены.</p>
             <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
               {story.chapters.map((chapter, index) => (
                 <button key={chapter.label} type="button" onClick={() => setActive(index)} className={`story-chapter-button ${active === index ? 'story-chapter-active' : ''}`} aria-pressed={active === index}>
@@ -349,7 +350,7 @@ export default function ServiceStoryFilm({ variant }) {
             </div>
           </div>
 
-          <div ref={stageRef} className="story-stage-shell" onPointerMove={onPointerMove} onPointerLeave={resetTilt}>
+          <div ref={stageRef} className={`story-stage-shell ${paused ? 'story-stage-paused' : ''}`} onPointerMove={onPointerMove} onPointerLeave={resetTilt}>
             <div className="story-stage">
               <div className="story-stage-grid" aria-hidden="true" /><div className="story-stage-scan" aria-hidden="true" />
               {sceneComponents.map((Scene, index) => (

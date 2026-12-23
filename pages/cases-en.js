@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -24,8 +25,8 @@ export default function CasesEnPage() {
 
         <HeimdallNav language="en" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-5 lg:grid-cols-[1fr_0.82fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               <FileSearch className="h-4 w-4" />
               Intelligence Case Files
@@ -44,7 +45,7 @@ export default function CasesEnPage() {
                 <span key={item} className="rounded-full border border-white/10 bg-white/[0.055] px-4 py-2 text-sm text-white/68">{item}</span>
               ))}
             </div>
-          </div>
+          </Chapter>
 
           <div className="rounded-[38px] border border-[#D6A84F]/20 bg-[#D6A84F]/[0.06] p-6 backdrop-blur-2xl">
             <img src="/heimdall-logo-mark.png" alt="HEIMDALL" className="mx-auto w-full max-w-[460px]" />

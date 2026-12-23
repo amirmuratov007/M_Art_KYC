@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallLogo from '@/components/HeimdallLogo'
@@ -31,15 +32,15 @@ export default function SectorsPage() {
           </div>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
               <BriefcaseBusiness className="h-4 w-4" />
               HEIMDALL Sectors
             </div>
             <h1 className="mt-10 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">Проверки для разных клиентов, но с одной целью — снизить риск ошибки</h1>
             <p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">HEIMDALL адаптирует глубину проверки, источники и формат отчёта под задачу клиента: сделка, найм, партнёрство, инвестиция или конфликт.</p>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-5 pb-24">

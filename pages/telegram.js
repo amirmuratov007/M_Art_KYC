@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallLogo from '@/components/HeimdallLogo'
@@ -27,8 +28,8 @@ export default function TelegramPage() {
           </div>
         </header>
 
-        <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">
               <Send className="h-4 w-4" />
               HEIMDALL Telegram
@@ -46,7 +47,7 @@ export default function TelegramPage() {
               Открыть Telegram
               <ArrowRight className="h-4 w-4" />
             </a>
-          </div>
+          </Chapter>
         </section>
 
         <section className="relative z-10 mx-auto grid max-w-7xl gap-5 px-5 pb-32 md:grid-cols-3">

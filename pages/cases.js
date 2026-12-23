@@ -1,9 +1,10 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
 import HeimdallFooter from '@/components/HeimdallFooter'
 import { caseStudies } from '@/data/caseStudies'
-import { ArrowRight, FileSearch, ShieldAlert, Network, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, FileSearch, Network } from 'lucide-react'
 
 const filters = ['Поставщики', 'Контрагенты', 'Закупки', 'Кандидаты', 'Бенефициары', 'AML / KYC', 'Due Diligence']
 
@@ -16,23 +17,23 @@ export default function CasesPage() {
         <link rel="canonical" href="https://www.heimdall-group.ru/cases" />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.22),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(214,168,79,0.12),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
           <div className="absolute inset-0 opacity-[0.045] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:52px_52px]" />
         </div>
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-5 lg:grid-cols-[1fr_0.82fr] lg:items-center">
-          <div>
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               <FileSearch className="h-4 w-4" />
-              Intelligence Case Files
+              Архив проверок
             </div>
 
-            <h1 className="mt-9 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-8xl">
-              Кейсы, где проверка спасает деньги и управленческие решения
+            <h1 className="mt-8 text-4xl font-semibold leading-tight sm:text-5xl">
+              Кейсы и сценарии проверок
             </h1>
 
             <p className="mt-8 max-w-3xl text-lg leading-8 text-white/64 md:text-xl md:leading-9">
@@ -44,17 +45,16 @@ export default function CasesPage() {
                 <span key={item} className="rounded-full border border-white/10 bg-white/[0.055] px-4 py-2 text-sm text-white/68">{item}</span>
               ))}
             </div>
-          </div>
+          </Chapter>
 
-          <div className="rounded-[38px] border border-[#D6A84F]/20 bg-[#D6A84F]/[0.06] p-6 backdrop-blur-2xl">
-            <img src="/heimdall-logo-mark.png" alt="HEIMDALL" className="mx-auto w-full max-w-[460px]" />
-            <div className="mt-6 grid gap-3">
+          <div className="case-index-intro border-l border-[#e8d49c]/40 pl-6">
+            <div className="grid gap-0">
               {[
-                ['7 кейсов', 'поставщики, контрагенты, кандидаты, AML и сделки'],
+                [`${caseStudies.length} кейсов`, 'поставщики, контрагенты, кандидаты, AML и сделки'],
                 ['без персональных данных', 'только логика риска и управленческий вывод'],
                 ['прикладной формат', 'что проверяли, что нашли, какое решение принято']
               ].map(([title, text]) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-black/25 px-5 py-4">
+                <div key={title} className="border-b border-white/15 py-4">
                   <div className="text-sm font-semibold text-[#F7D784]">{title}</div>
                   <div className="mt-1 text-sm leading-6 text-white/58">{text}</div>
                 </div>
@@ -63,35 +63,15 @@ export default function CasesPage() {
           </div>
         </section>
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-6 px-4 pb-24 sm:px-5 lg:grid-cols-2">
-          {caseStudies.map((item) => (
-            <Link key={item.slug} href={`/cases/${item.slug}`} className="group rounded-[36px] border border-white/10 bg-white/[0.045] p-7 backdrop-blur-2xl transition duration-500 hover:-translate-y-2 hover:border-[#D6A84F]/35">
-              <div className="flex items-start justify-between gap-6">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sky-300/20 bg-sky-300/10 text-sky-200">
-                  <ShieldAlert className="h-6 w-6" />
-                </div>
-                <div className="rounded-full border border-[#D6A84F]/20 bg-[#D6A84F]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F7D784]">{item.risk}</div>
-              </div>
-
-              <div className="mt-8 text-xs uppercase tracking-[0.22em] text-[#F7D784]">{item.category}</div>
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em]">{item.title}</h2>
-              <p className="mt-5 text-sm leading-7 text-white/60">{item.summary}</p>
-
-              <div className="mt-6 grid gap-2">
-                {item.signals.slice(0, 2).map((signal) => (
-                  <div key={signal} className="flex items-start gap-2 text-sm leading-6 text-white/56">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#F7D784]" />
-                    {signal}
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-sky-200">
-                Читать кейс
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </div>
+        <section className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-5">
+          <div className="border-t border-white/15">{caseStudies.map((item, index) => (
+            <Link key={item.slug} href={`/cases/${item.slug}`} className="case-index-row group grid gap-4 border-b border-white/15 py-7 md:grid-cols-[56px_1fr_1fr_auto] md:gap-6">
+              <span className="case-index-number">{String(index + 1).padStart(2, '0')}</span>
+              <div><p className="text-sm text-[#F7D784]">{item.category}</p><h2 className="mt-2 text-xl font-semibold">{item.title}</h2></div>
+              <p className="text-sm leading-7 text-white/70">{item.summary}</p>
+              <ArrowRight aria-label="Читать кейс" className="h-5 w-5 text-[#F7D784] transition group-hover:translate-x-1" />
             </Link>
-          ))}
+          ))}</div>
         </section>
 
         <section className="relative z-10 mx-auto max-w-7xl px-4 pb-32 sm:px-5">

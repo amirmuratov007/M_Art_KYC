@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -97,11 +98,13 @@ export default function DemoReportPage() {
           </div>
 
           <article className="border border-white/12 bg-[#07101f]/90 shadow-2xl backdrop-blur-2xl">
-            <header className="grid gap-6 border-b border-white/10 p-6 md:grid-cols-[1fr_auto] md:items-start md:p-8">
+            <header className="grid grid-cols-1 gap-6 border-b border-white/10 p-6 md:p-8">
               <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-sky-200">Объект проверки</div>
-                <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{report.subject}</h1>
-                <p className="mt-3 text-sm leading-7 text-white/60">{report.type}</p>
+                <Chapter>
+                  <div className="text-xs uppercase tracking-[0.2em] text-sky-200">Объект проверки</div>
+                  <h1 className="mt-3 text-3xl font-semibold md:text-4xl">{report.subject}</h1>
+                  <p className="mt-3 text-sm leading-7 text-white/60">{report.type}</p>
+                </Chapter>
               </div>
               <div className={`w-fit border px-4 py-3 text-sm font-semibold ${toneClass[report.status === 'Требует расширения' ? 'risk' : 'neutral']}`}>{report.status}</div>
             </header>

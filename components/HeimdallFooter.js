@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import HeimdallLogo from '@/components/HeimdallLogo'
+import { useRouter } from 'next/router'
+import { detectSiteLanguage } from '@/lib/languageRoutes.mjs'
 
-export default function HeimdallFooter({ language = 'ru' }) {
-  const ru = language === 'ru'
+export default function HeimdallFooter({ language }) {
+  const { pathname } = useRouter()
+  const ru = (language || detectSiteLanguage(pathname)) === 'ru'
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#050816] px-5 py-16 text-white">
+    <footer className="heimdall-footer relative z-10 border-t border-white/10 bg-[#102a27] px-5 py-16 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div>
           <HeimdallLogo href={ru ? '/' : '/en'} />
@@ -15,7 +18,7 @@ export default function HeimdallFooter({ language = 'ru' }) {
               : 'Corporate intelligence, risk review, due diligence, information security and confidential analytics for deals, procurement, hiring and partnerships.'}
           </p>
 
-          <div className="mt-6 grid gap-3 rounded-[28px] border border-white/10 bg-white/[0.045] p-5 text-sm leading-7 text-white/64">
+          <div className="mt-6 grid gap-3 border-y border-white/15 py-5 text-sm leading-7 text-white/75">
             <div className="text-xs uppercase tracking-[0.22em] text-[#F7D784]">{ru ? 'Контакты' : 'Contacts'}</div>
             <a href="tel:+79936984959" className="break-words transition hover:text-sky-200">+7 993 698-49-59</a>
             <a href="mailto:a.muradov@heimdall-group.ru" className="break-words transition hover:text-sky-200">a.muradov@heimdall-group.ru</a>

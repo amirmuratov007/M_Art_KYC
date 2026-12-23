@@ -1,6 +1,8 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
+import EvidenceSequence from '@/components/EvidenceSequence'
 import HeimdallFooter from '@/components/HeimdallFooter'
 import ExpressCounterpartyForm from '@/components/ExpressCounterpartyForm'
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock3, FileSearch, LockKeyhole, Scale, ShieldCheck } from 'lucide-react'
@@ -88,25 +90,31 @@ export default function CounterpartyExpressPage() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.24),transparent_32%),radial-gradient(circle_at_82%_16%,rgba(214,168,79,0.15),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
           <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:52px_52px]" />
         </div>
 
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-5 sm:py-20 lg:grid-cols-[1fr_0.82fr] lg:items-start">
+        <section className="chapter-frame">
           <div>
-            <div className="inline-flex items-center gap-3 border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F7D784]">
-              <Clock3 className="h-4 w-4" /> Один рабочий день
-            </div>
-            <h1 className="mt-7 max-w-4xl text-4xl font-semibold leading-[0.98] sm:text-6xl md:text-7xl">
-              Проверьте контрагента до аванса или подписания
-            </h1>
-            <p className="mt-7 max-w-3xl text-base leading-8 text-white/66 sm:text-xl sm:leading-9">
-              Проверяем не набор разрозненных карточек, а вашу конкретную сделку: участников, документы, получателя денег и факты, которые влияют на условия оплаты.
-            </p>
+            <Chapter>
+              <div className="inline-flex items-center gap-3 border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F7D784]">
+                <Clock3 className="h-4 w-4" /> Один рабочий день
+              </div>
+              <h1 className="mt-7 max-w-4xl text-4xl font-semibold leading-[0.98] sm:text-6xl md:text-7xl">
+                Проверка контрагента
+              </h1>
+              <p className="mt-7 max-w-3xl text-base leading-8 text-white/66 sm:text-xl sm:leading-9">
+                До аванса сверим договор, счёт и получателя денег. В справке за 19 000 ₽ укажем, какие риски видим и что запросить у поставщика перед оплатой.
+              </p>
+              <div>
+                <a href="#express-check">Отправить ИНН <ArrowRight className="h-4 w-4" /></a>
+                <Link href="/sample-reports">Посмотреть пример отчёта</Link>
+              </div>
+            </Chapter>
 
             <div className="mt-8 flex flex-wrap items-end gap-6 border-y border-white/10 py-6">
               <div><div className="text-sm text-white/45">Стоимость</div><div className="mt-1 text-4xl font-semibold text-[#F7D784]">19 000 ₽</div></div>
@@ -114,12 +122,6 @@ export default function CounterpartyExpressPage() {
               <div><div className="text-sm text-white/45">Формат</div><div className="mt-1 text-xl font-semibold">1 страница и источники</div></div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#express-check" className="inline-flex items-center justify-center gap-3 bg-sky-500 px-6 py-4 font-semibold text-white shadow-[0_0_45px_rgba(56,189,248,0.28)]">
-                Отправить ИНН <ArrowRight className="h-4 w-4" />
-              </a>
-              <Link href="/sample-reports" className="inline-flex items-center justify-center gap-3 border border-white/12 bg-white/7 px-6 py-4 font-semibold text-white">Посмотреть пример отчета</Link>
-            </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {included.map((item) => (
@@ -133,6 +135,7 @@ export default function CounterpartyExpressPage() {
           <ExpressCounterpartyForm />
         </section>
 
+        <EvidenceSequence />
         <section className="relative z-10 border-y border-white/10 bg-white/[0.025]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-5 sm:py-20">
             <div className="max-w-3xl"><div className="text-sm uppercase tracking-[0.2em] text-sky-300">Результат</div><h2 className="mt-4 text-3xl font-semibold sm:text-5xl">Одна страница для решения, а не непрозрачный балл</h2><p className="mt-5 text-base leading-8 text-white/62">В каждой категории показываем, что найдено, почему это важно и как это влияет на сделку. Отдельно отмечаем факты, которые требуют подтверждения.</p></div>

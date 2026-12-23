@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -26,41 +27,43 @@ export default function CaseDetailPage({ study }) {
         <link rel="canonical" href={`https://www.heimdall-group.ru/cases/${study.slug}`} />
       </Head>
 
-      <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
+      <main className="min-h-screen overflow-hidden bg-[#111713] text-white">
         <div className="fixed inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(37,99,235,0.22),transparent_32%),radial-gradient(circle_at_86%_18%,rgba(214,168,79,0.12),transparent_30%),linear-gradient(135deg,#050816_0%,#08111f_48%,#050816_100%)]" />
+          <div className="absolute inset-0 bg-[#111713]" />
         </div>
 
         <HeimdallNav language="ru" />
 
         <article className="relative z-10 mx-auto max-w-5xl px-4 py-20 sm:px-5">
-          <Link href="/cases" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200">
-            <ArrowLeft className="h-4 w-4" />
-            Все кейсы
-          </Link>
+          <Chapter>
+            <Link href="/cases" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200">
+              <ArrowLeft className="h-4 w-4" />
+              Все кейсы
+            </Link>
 
-          <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
-            <ShieldAlert className="h-4 w-4" />
-            {study.category} · {study.risk}
-          </div>
+            <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
+              <ShieldAlert className="h-4 w-4" />
+              {study.category} · {study.risk}
+            </div>
 
-          <h1 className="mt-8 text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
-            {study.title}
-          </h1>
+            <h1 className="mt-8 text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
+              {study.title}
+            </h1>
 
-          <p className="mt-8 max-w-3xl text-xl leading-9 text-white/64">{study.summary}</p>
+            <p className="mt-8 max-w-3xl text-xl leading-9 text-white/64">{study.summary}</p>
+          </Chapter>
 
-          <section className="mt-12 grid gap-6">
-            <div className="rounded-[34px] border border-white/10 bg-white/[0.045] p-8 backdrop-blur-2xl">
-              <div className="text-sm uppercase tracking-[0.22em] text-[#F7D784]">Ситуация</div>
+          <section aria-label="Этапы разбора" className="case-trace mt-12">
+            <div className="case-trace-step">
+              <div className="case-trace-label"><span>01</span> Ситуация</div>
               <p className="mt-5 text-lg leading-9 text-white/68">{study.situation}</p>
             </div>
 
-            <div className="rounded-[34px] border border-white/10 bg-white/[0.045] p-8 backdrop-blur-2xl">
-              <div className="text-sm uppercase tracking-[0.22em] text-[#F7D784]">Что насторожило</div>
+            <div className="case-trace-step">
+              <div className="case-trace-label"><span>02</span> Что насторожило</div>
               <div className="mt-6 grid gap-4">
                 {study.signals.map((signal) => (
-                  <div key={signal} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-black/25 px-5 py-4 text-sm leading-7 text-white/68">
+                  <div key={signal} className="flex items-start gap-3 border-b border-white/10 py-3 text-sm leading-7 text-white/75">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-sky-300" />
                     {signal}
                   </div>
@@ -68,8 +71,8 @@ export default function CaseDetailPage({ study }) {
               </div>
             </div>
 
-            <div className="rounded-[34px] border border-[#D6A84F]/20 bg-[#D6A84F]/[0.07] p-8 backdrop-blur-2xl">
-              <div className="text-sm uppercase tracking-[0.22em] text-[#F7D784]">Результат</div>
+            <div className="case-trace-step">
+              <div className="case-trace-label"><span>03</span> Результат</div>
               <p className="mt-5 text-lg leading-9 text-white/72">{study.result}</p>
             </div>
           </section>

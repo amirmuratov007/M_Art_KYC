@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 
 import Head from 'next/head'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -23,8 +24,8 @@ export default function ProverkaKontragentaBusiness() {
       <main className="min-h-screen overflow-hidden bg-[#050816] text-white">
         <HeimdallNav language="ru" />
 
-        <section className="relative z-10 mx-auto max-w-6xl px-4 py-24 sm:px-5">
-          <div className="max-w-5xl">
+        <section className="chapter-frame">
+          <Chapter>
             <div className="inline-flex rounded-full border border-[#D6A84F]/20 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
               Corporate Intelligence
             </div>
@@ -37,7 +38,7 @@ export default function ProverkaKontragentaBusiness() {
               Анализ владельцев, судебных рисков, связей, санкционных сигналов
               и корпоративной структуры компаний.
             </p>
-          </div>
+          </Chapter>
         </section>
 
         <HeimdallFooter />

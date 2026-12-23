@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import HeimdallPageShell from '@/components/HeimdallPageShell'
 import { ArrowRight, Database, GitBranch, Gauge, UserCheck, FileText } from 'lucide-react'
 
@@ -13,12 +14,12 @@ const icons = [Database, GitBranch, Gauge, UserCheck, FileText]
 export default function MethodologyPage() {
   return (
     <HeimdallPageShell title="Методология HEIMDALL" description="Методология проверки HEIMDALL: сбор данных, корреляция, оценка риска, аналитический вывод." switchHref="/methodology-en" switchLabel="EN">
-      <section className="relative z-10 mx-auto max-w-7xl px-5 py-24">
-        <div className="max-w-5xl">
+      <section className="chapter-frame">
+        <Chapter>
           <div className="inline-flex rounded-full border border-sky-300/20 bg-sky-300/10 px-5 py-2 text-sm uppercase tracking-[0.24em] text-sky-200">Методика проверки</div>
           <h1 className="mt-10 text-5xl font-semibold leading-[0.95] tracking-[-0.06em] md:text-7xl">Как мы проверяем и почему выводам можно доверять</h1>
           <p className="mt-10 max-w-3xl text-xl leading-9 text-white/64">У HEIMDALL нет скрытого балла, который сам решает судьбу сделки. Вывод строится на проверяемых фактах, связи этих фактов с задачей клиента и проверке аналитиком.</p>
-        </div>
+        </Chapter>
       </section>
 
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-32">

@@ -1,3 +1,4 @@
+import Chapter from '@/components/Chapter'
 import Head from 'next/head'
 import Link from 'next/link'
 import HeimdallNav from '@/components/HeimdallNav'
@@ -34,21 +35,23 @@ export default function CaseDetailPageEn({ study }) {
         <HeimdallNav language="en" />
 
         <article className="relative z-10 mx-auto max-w-5xl px-4 py-20 sm:px-5">
-          <Link href="/cases-en" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200">
-            <ArrowLeft className="h-4 w-4" />
-            All cases
-          </Link>
+          <Chapter>
+            <Link href="/cases-en" className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200">
+              <ArrowLeft className="h-4 w-4" />
+              All cases
+            </Link>
 
-          <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
-            <ShieldAlert className="h-4 w-4" />
-            {study.category} · {study.risk}
-          </div>
+            <div className="mt-10 inline-flex items-center gap-3 rounded-full border border-[#D6A84F]/25 bg-[#D6A84F]/10 px-5 py-2 text-xs uppercase tracking-[0.24em] text-[#F7D784]">
+              <ShieldAlert className="h-4 w-4" />
+              {study.category} · {study.risk}
+            </div>
 
-          <h1 className="mt-8 text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
-            {study.title}
-          </h1>
+            <h1 className="mt-8 text-5xl font-semibold leading-[0.98] tracking-[-0.06em] md:text-7xl">
+              {study.title}
+            </h1>
 
-          <p className="mt-8 max-w-3xl text-xl leading-9 text-white/64">{study.summary}</p>
+            <p className="mt-8 max-w-3xl text-xl leading-9 text-white/64">{study.summary}</p>
+          </Chapter>
 
           <section className="mt-12 grid gap-6">
             <div className="rounded-[34px] border border-white/10 bg-white/[0.045] p-8 backdrop-blur-2xl">

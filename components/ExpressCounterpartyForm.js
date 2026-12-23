@@ -33,6 +33,7 @@ export default function ExpressCounterpartyForm() {
 
   const submit = async (event) => {
     event.preventDefault()
+    if (status === 'loading') return
     setStatus('loading')
     setError('')
     trackConversion('lead_form_submit')
@@ -64,7 +65,7 @@ export default function ExpressCounterpartyForm() {
       setForm(initialForm)
     } catch (submitError) {
       trackConversion('lead_submit_error')
-      setError(submitError.message || 'Не удалось отправить заявку')
+      setError(submitError.message === 'Failed to fetch' ? 'Проверьте подключение к интернету и попробуйте снова.' : (submitError.message || 'Не удалось отправить заявку'))
       setStatus('error')
     }
   }
@@ -90,7 +91,7 @@ export default function ExpressCounterpartyForm() {
         </label>
         <label className="grid gap-2 text-sm text-white/68">
           Телефон, Telegram или почта
-          <input required autoComplete="email" value={form.contact} onChange={(event) => update('contact', event.target.value)} className="border border-white/10 bg-black/25 px-4 py-3.5 text-white outline-none focus:border-sky-300/45" />
+          <input required value={form.contact} onChange={(event) => update('contact', event.target.value)} className="border border-white/10 bg-black/25 px-4 py-3.5 text-white outline-none focus:border-sky-300/45" />
         </label>
       </div>
 
@@ -116,12 +117,12 @@ export default function ExpressCounterpartyForm() {
       </p>
 
       {status === 'success' && (
-        <div className="mt-5 flex items-start gap-3 border border-emerald-300/25 bg-emerald-300/10 p-4 text-sm leading-6 text-emerald-100">
+        <div role="status" className="mt-5 flex items-start gap-3 border border-emerald-300/25 bg-emerald-300/10 p-4 text-sm leading-6 text-emerald-100">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
           Заявка получена. Мы проверим исходные данные и свяжемся с вами для подтверждения задачи.
         </div>
       )}
-      {status === 'error' && <div className="mt-5 border border-red-300/25 bg-red-300/10 p-4 text-sm text-red-100">{error}</div>}
+      {status === 'error' && <div role="alert" className="mt-5 border border-red-300/25 bg-red-300/10 p-4 text-sm text-red-100">{error}</div>}
     </form>
   )
 }
